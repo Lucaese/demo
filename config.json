@@ -1,0 +1,40 @@
+{
+  "_comment": "魔域世界官网爬虫配置。注意:截至 2026-05 mysj.99.com 官网尚未确认有公开的角色查询页,以下 URL/selector 均为占位示例,需要你抓包或访问官网定位真实接口后替换。",
+
+  "base_url": "https://mysj.99.com",
+  "timeout": 15,
+
+  "headers": {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "Accept-Language": "zh-CN,zh;q=0.9,en;q=0.8",
+    "Referer": "https://mysj.99.com/"
+  },
+
+  "cookies": {},
+
+  "servers": {
+    "_comment": "区服列表来源。三种方式任选其一: (1) 提供 url + selector 从某个页面爬取;(2) 直接填 list 数组手工预置;(3) 若官网有 JSON 接口,改写 fetch_servers 函数即可。",
+    "url": "https://mysj.99.com/server/list",
+    "selector": "a.server-item",
+    "name_attr": null,
+    "id_attr": "data-id",
+    "list": [
+      {"id": "1", "name": "示例-电信一区"},
+      {"id": "2", "name": "示例-电信二区"}
+    ]
+  },
+
+  "query": {
+    "_comment": "角色查询配置。URL 模板的占位符: {server_id} {server_name} {name}。需要替换为真实查询接口。",
+    "url_template": "https://mysj.99.com/role/search?server={server_id}&name={name}",
+    "method": "GET",
+    "data_template": {},
+    "row_selector": "table.role-list tr.role-row",
+    "name_selector": "td.role-name",
+    "extra_fields": {
+      "level": "td.role-level",
+      "profession": "td.role-profession"
+    }
+  }
+}
